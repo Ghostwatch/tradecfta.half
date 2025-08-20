@@ -1,0 +1,106 @@
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-logo">
+        <img src="/images/logo.png" alt="TradeCFTA Logo" class="img-fluid">
+        <h4 class="mt-2">TradeCFTA Admin</h4>
+    </div>
+
+    <div class="sidebar-menu">
+        <!-- Dashboard -->
+        <a href="/dashboard" class="menu-item {{#if isDashboard}}active{{/if}}">
+            <i class="material-icons me-2">dashboard</i>
+            <span class="menu-text">Dashboard</span>
+        </a>
+
+        <!-- Users Management -->
+        <div class="menu-group">
+            <a href="/users" class="menu-item {{#if isUsers}}active{{/if}}">
+                <i class="material-icons me-2">people</i>
+                <span class="menu-text">Users</span>
+            </a>
+            <div class="submenu">
+                <a href="/users/manufacturers" class="menu-item">Manufacturers</a>
+                <a href="/users/logistics" class="menu-item">Logistics Providers</a>
+                <a href="/users/customers" class="menu-item">Customers</a>
+            </div>
+        </div>
+
+        <!-- Products & Manufacturing -->
+        <div class="menu-group">
+            <a href="/products" class="menu-item {{#if isProducts}}active{{/if}}">
+                <i class="material-icons me-2">inventory_2</i>
+                <span class="menu-text">Products</span>
+            </a>
+            <div class="submenu">
+                <a href="/products/categories" class="menu-item">Categories</a>
+                <a href="/products/inventory" class="menu-item">Inventory</a>
+                <a href="/products/reviews" class="menu-item">Reviews</a>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="menu-group">
+            <a href="/orders" class="menu-item {{#if isOrders}}active{{/if}}">
+                <i class="material-icons me-2">shopping_cart</i>
+                <span class="menu-text">Orders</span>
+            </a>
+            <div class="submenu">
+                <a href="/orders/pending" class="menu-item">Pending</a>
+                <a href="/orders/processing" class="menu-item">Processing</a>
+                <a href="/orders/shipped" class="menu-item">Shipped</a>
+                <a href="/orders/delivered" class="menu-item">Delivered</a>
+            </div>
+        </div>
+
+        <!-- Logistics -->
+        <div class="menu-group">
+            <a href="/logistics" class="menu-item {{#if isLogistics}}active{{/if}}">
+                <i class="material-icons me-2">local_shipping</i>
+                <span class="menu-text">Logistics</span>
+            </a>
+            <div class="submenu">
+                <a href="/logistics/shipments" class="menu-item">Shipments</a>
+                <a href="/logistics/tracking" class="menu-item">Tracking</a>
+                <a href="/logistics/providers" class="menu-item">Providers</a>
+            </div>
+        </div>
+
+        <!-- Advertising -->
+        <div class="menu-group">
+            <a href="/ads" class="menu-item {{#if isAds}}active{{/if}}">
+                <i class="material-icons me-2">campaign</i>
+                <span class="menu-text">Advertising</span>
+            </a>
+            <div class="submenu">
+                <a href="/ads/campaigns" class="menu-item">Campaigns</a>
+                <a href="/ads/analytics" class="menu-item">Analytics</a>
+                <a href="/ads/budget" class="menu-item">Budget</a>
+            </div>
+        </div>
+
+        <!-- Blog -->
+        <div class="menu-group">
+            <a href="/blog" class="menu-item {{#if isBlog}}active{{/if}}">
+                <i class="material-icons me-2">article</i>
+                <span class="menu-text">Blog</span>
+            </a>
+            <div class="submenu">
+                <a href="/blog/posts" class="menu-item">Posts</a>
+                <a href="/blog/categories" class="menu-item">Categories</a>
+                <a href="/blog/comments" class="menu-item">Comments</a>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <a href="/reports" class="menu-item {{#if isReports}}active{{/if}}">
+            <i class="material-icons me-2">assessment</i>
+            <span class="menu-text">Reports</span>
+        </a>
+
+        <!-- Settings -->
+        <a href="/settings" class="menu-item {{#if isSettings}}active{{/if}}">
+            <i class="material-icons me-2">settings</i>
+            <span class="menu-text">Settings</span>
+        </a>
+    </div>
+</div>

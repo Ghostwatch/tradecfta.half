@@ -1,0 +1,203 @@
+version: '3.8'
+
+services:
+  # Main MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: tradecfta_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_USER: tradecfta_user
+      MYSQL_PASSWORD: ${DB_USER_PASSWORD:-userpassword}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init-databases.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - tradecfta_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+      interval: 30s
+
+  # Redis for caching and session management
+  redis:
+    image: redis:7-alpine
+    container_name: tradecfta_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - tradecfta_network
+    command: redis-server --appendonly yes
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: tradecfta_gateway
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=mysql
+      - REDIS_HOST=redis
+      - JWT_SECRET=${JWT_SECRET:-your-jwt-secret}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - tradecfta_network
+
+  # Users Service
+  users-service:
+    build:
+      context: ./users-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_users
+    restart: unless-stopped
+    ports:
+      - "3710:3710"
+    environment:
+      - NODE_ENV=development
+      - PORT=3710
+      - DB_HOST=mysql
+      - DB_NAME=users_db
+      - REDIS_HOST=redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - tradecfta_network
+
+  # Blog Service
+  blog-service:
+    build:
+      context: ./blog-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_blog
+    restart: unless-stopped
+    ports:
+      - "3720:3720"
+    environment:
+      - NODE_ENV=development
+      - PORT=3720
+      - DB_HOST=mysql
+      - DB_NAME=blog_db
+    depends_on:
+      - mysql
+    networks:
+      - tradecfta_network
+
+  # Manufacturers Service
+  manufacturers-service:
+    build:
+      context: ./manufacturers-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_manufacturers
+    restart: unless-stopped
+    ports:
+      - "3730:3730"
+    environment:
+      - NODE_ENV=development
+      - PORT=3730
+      - DB_HOST=mysql
+      - DB_NAME=manufacturers_db
+    depends_on:
+      - mysql
+    networks:
+      - tradecfta_network
+
+  # Orders Service
+  orders-service:
+    build:
+      context: ./orders-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_orders
+    restart: unless-stopped
+    ports:
+      - "3740:3740"
+    environment:
+      - NODE_ENV=development
+      - PORT=3740
+      - DB_HOST=mysql
+      - DB_NAME=orders_db
+    depends_on:
+      - mysql
+    networks:
+      - tradecfta_network
+
+  # Ads Service
+  ads-service:
+    build:
+      context: ./ads-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_ads
+    restart: unless-stopped
+    ports:
+      - "3750:3750"
+    environment:
+      - NODE_ENV=development
+      - PORT=3750
+      - DB_HOST=mysql
+      - DB_NAME=ads_db
+    depends_on:
+      - mysql
+    networks:
+      - tradecfta_network
+
+  # Logistics Service
+  logistics-service:
+    build:
+      context: ./logistics-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_logistics
+    restart: unless-stopped
+    ports:
+      - "3760:3760"
+    environment:
+      - NODE_ENV=development
+      - PORT=3760
+      - DB_HOST=mysql
+      - DB_NAME=logistics_db
+    depends_on:
+      - mysql
+    networks:
+      - tradecfta_network
+
+  # Admin Dashboard Frontend
+  admin-dashboard:
+    build:
+      context: ./admin-dashboard
+      dockerfile: Dockerfile
+    container_name: tradecfta_admin_dashboard
+    restart: unless-stopped
+    ports:
+      - "3600:3600"
+    environment:
+      - NODE_ENV=development
+      - PORT=3600
+      - API_GATEWAY_URL=http://api-gateway:3000
+    depends_on:
+      - api-gateway
+    networks:
+      - tradecfta_network
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  tradecfta_network:
+    driver: bridge

@@ -1,0 +1,12 @@
+{{!< error}}
+
+<div class="error-container">
+  <div class="error-content">
+    <h1>{{error.status}}</h1>
+    <h2>{{error.message}}</h2>
+    {{#if error.stack}}
+    <pre class="error-stack">{{error.stack}}</pre>
+    {{/if}}
+    <a href="/" class="btn btn-primary">Back to Home</a>
+  </div>
+</div>

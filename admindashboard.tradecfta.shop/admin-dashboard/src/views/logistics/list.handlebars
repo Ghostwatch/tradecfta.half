@@ -1,0 +1,423 @@
+{{!-- Logistics Management Interface --}}
+<div class="logistics-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h1>
+                <i class="material-icons">local_shipping</i>
+                Logistics Management
+            </h1>
+            <div class="btn-group">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createCompanyModal">
+                    <i class="material-icons">add</i> Add Company
+                </button>
+                <button class="btn btn-outline-primary" onclick="manageFleet()">
+                    <i class="material-icons">directions_bus</i> Fleet
+                </button>
+                <button class="btn btn-outline-primary" onclick="showCoverage()">
+                    <i class="material-icons">map</i> Coverage
+                </button>
+                <button class="btn btn-outline-primary" onclick="showReports()">
+                    <i class="material-icons">analytics</i> Reports
+                </button>
+            </div>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="material-icons">business</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{totalCompanies}}</h3>
+                    <p>Total Companies</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <i class="material-icons">local_shipping</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{activeFleet}}</h3>
+                    <p>Active Fleet</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <i class="material-icons">pin_drop</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{coverageAreas}}</h3>
+                    <p>Coverage Areas</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon info">
+                    <i class="material-icons">timeline</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{avgDeliveryRate}}%</h3>
+                    <p>On-time Delivery</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+        <form id="logisticsFilters" class="w-100">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="search-box">
+                        <i class="material-icons">search</i>
+                        <input type="text" name="search" class="form-control" placeholder="Search companies...">
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <select name="companyType" class="form-select">
+                                <option value="">All Types</option>
+                                <option value="Freight_Forwarder">Freight Forwarder</option>
+                                <option value="Carrier">Carrier</option>
+                                <option value="3PL">3PL</option>
+                                <option value="Broker">Broker</option>
+                                <option value="Courier">Courier</option>
+                                <option value="Multimodal">Multimodal</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="serviceType" class="form-select">
+                                <option value="">All Services</option>
+                                <option value="Ground">Ground</option>
+                                <option value="Air">Air</option>
+                                <option value="Ocean">Ocean</option>
+                                <option value="Rail">Rail</option>
+                                <option value="Multimodal">Multimodal</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="status" class="form-select">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Suspended">Suspended</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="rating" class="form-select">
+                                <option value="">All Ratings</option>
+                                <option value="5">5 Stars</option>
+                                <option value="4">4+ Stars</option>
+                                <option value="3">3+ Stars</option>
+                                <option value="2">2+ Stars</option>
+                                <option value="1">1+ Star</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Companies Grid -->
+    <div class="companies-grid">
+        {{#each companies}}
+        <div class="company-card">
+            <div class="company-header">
+                <div class="company-logo">
+                    {{#if this.logo_url}}
+                    <img src="{{this.logo_url}}" alt="{{this.company_name}}">
+                    {{else}}
+                    <div class="logo-placeholder">
+                        <i class="material-icons">business</i>
+                    </div>
+                    {{/if}}
+                </div>
+                <div class="company-badges">
+                    {{#if this.verified}}
+                    <span class="badge bg-success">
+                        <i class="material-icons">verified</i> Verified
+                    </span>
+                    {{/if}}
+                    {{#if this.bonded_carrier}}
+                    <span class="badge bg-info">
+                        <i class="material-icons">security</i> Bonded
+                    </span>
+                    {{/if}}
+                </div>
+            </div>
+            <div class="company-body">
+                <h3>{{this.company_name}}</h3>
+                <div class="company-info">
+                    <span class="company-type">{{this.company_type}}</span>
+                    <div class="rating">
+                        <i class="material-icons">star</i>
+                        <span>{{this.rating}} ({{this.review_count}})</span>
+                    </div>
+                </div>
+                <div class="service-types">
+                    {{#each this.service_types}}
+                    <span class="service-badge">{{this}}</span>
+                    {{/each}}
+                </div>
+                <div class="performance-metrics">
+                    <div class="metric">
+                        <i class="material-icons">schedule</i>
+                        <span>{{this.on_time_rate}}% On-time</span>
+                    </div>
+                    <div class="metric">
+                        <i class="material-icons">local_shipping</i>
+                        <span>{{this.active_fleet}} Vehicles</span>
+                    </div>
+                </div>
+                <div class="coverage-areas">
+                    <i class="material-icons">place</i>
+                    <span>{{this.coverage_count}} Areas</span>
+                </div>
+            </div>
+            <div class="company-footer">
+                <button class="btn btn-sm btn-outline-primary" onclick="viewCompany('{{this.id}}')">
+                    <i class="material-icons">visibility</i> View
+                </button>
+                <button class="btn btn-sm btn-outline-success" onclick="editCompany('{{this.id}}')">
+                    <i class="material-icons">edit</i> Edit
+                </button>
+                <button class="btn btn-sm btn-outline-warning" onclick="toggleCompanyStatus('{{this.id}}')">
+                    {{#if this.is_active}}
+                    <i class="material-icons">pause</i> Pause
+                    {{else}}
+                    <i class="material-icons">play_arrow</i> Activate
+                    {{/if}}
+                </button>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <div class="items-per-page">
+            <span>Show:</span>
+            <select class="form-select" onchange="updateItemsPerPage(this.value)">
+                <option value="12">12</option>
+                <option value="24">24</option>
+                <option value="48">48</option>
+                <option value="96">96</option>
+            </select>
+            <span>items</span>
+        </div>
+        <nav>
+            <ul class="pagination">
+                {{#if pagination.prev}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.prev}}">Previous</a>
+                </li>
+                {{/if}}
+                {{#each pagination.pages}}
+                <li class="page-item {{#if this.active}}active{{/if}}">
+                    <a class="page-link" href="?page={{this.number}}">{{this.number}}</a>
+                </li>
+                {{/each}}
+                {{#if pagination.next}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.next}}">Next</a>
+                </li>
+                {{/if}}
+            </ul>
+        </nav>
+        <div class="pagination-info">
+            Showing {{pagination.start}} to {{pagination.end}} of {{pagination.total}} companies
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Company Modal -->
+<div class="modal fade" id="companyModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="companyModalTitle">Add New Company</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="companyForm">
+                    <input type="hidden" name="companyId" id="companyId">
+                    
+                    <!-- Basic Information -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Basic Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Company Name</label>
+                                <input type="text" name="companyName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Registration Number</label>
+                                <input type="text" name="registrationNumber" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Company Type</label>
+                                <select name="companyType" class="form-select" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Freight_Forwarder">Freight Forwarder</option>
+                                    <option value="Carrier">Carrier</option>
+                                    <option value="3PL">3PL</option>
+                                    <option value="Broker">Broker</option>
+                                    <option value="Courier">Courier</option>
+                                    <option value="Multimodal">Multimodal</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Service Types</label>
+                                <select name="serviceTypes" class="form-select" multiple required>
+                                    <option value="Ground">Ground</option>
+                                    <option value="Air">Air</option>
+                                    <option value="Ocean">Ocean</option>
+                                    <option value="Rail">Rail</option>
+                                    <option value="Multimodal">Multimodal</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="form-label">Company Logo</label>
+                                <div class="dropzone" id="logoUpload">
+                                    <!-- Dropzone will be initialized here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Contact Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Primary Contact Name</label>
+                                <input type="text" name="contactName" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Primary Contact Title</label>
+                                <input type="text" name="contactTitle" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" name="phoneNumber" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" name="emailAddress" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="form-label">Physical Address</label>
+                                <textarea name="physicalAddress" class="form-control" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Operational Information -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Operational Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">DOT Number</label>
+                                <input type="text" name="dotNumber" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">MC Number</label>
+                                <input type="text" name="mcNumber" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Insurance Coverage</label>
+                                <input type="number" name="insuranceCoverage" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check mb-3">
+                                    <input type="checkbox" name="bondedCarrier" class="form-check-input" id="bondedCarrier">
+                                    <label class="form-check-label" for="bondedCarrier">Bonded Carrier</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Coverage -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Service Coverage</h6>
+                        <div id="coverageMap" style="height: 300px;">
+                            <!-- Google Maps will be initialized here -->
+                        </div>
+                        <div class="mt-3">
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="addCoverageArea()">
+                                <i class="material-icons">add_location</i> Add Coverage Area
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveCompany()">Save Company</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Fleet Management Modal -->
+<div class="modal fade" id="fleetModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Fleet Management</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="fleet-manager">
+                    <!-- Fleet management interface will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Coverage Area Modal -->
+<div class="modal fade" id="coverageModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Coverage Areas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="coverage-manager">
+                    <!-- Coverage area manager will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reports Modal -->
+<div class="modal fade" id="reportsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Logistics Reports</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="reports-list">
+                    <!-- Reports will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/"><i class="material-icons">home</i></a></li>
+    {{#each breadcrumbs}}
+      {{#if @last}}
+        <li class="breadcrumb-item active" aria-current="page">{{this.text}}</li>
+      {{else}}
+        <li class="breadcrumb-item"><a href="{{this.url}}">{{this.text}}</a></li>
+      {{/if}}
+    {{/each}}
+  </ol>
+</nav>

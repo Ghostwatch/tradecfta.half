@@ -1,0 +1,48 @@
+:root {
+  /* Primary Colors */
+  --primary-green: #25D366;
+  --primary-orange: #FF8C00;
+  --primary-brown: #8B4513;
+
+  /* Lighter Variants */
+  --light-green: #E8F8F1;
+  --light-orange: #FFF3E0;
+  --light-brown: #F5E6E0;
+
+  /* Darker Variants */
+  --dark-green: #1A8C44;
+  --dark-orange: #CC7000;
+  --dark-brown: #5C2E0D;
+
+  /* Theme Colors */
+  --primary-color: var(--primary-green);
+  --secondary-color: var(--primary-orange);
+  --accent-color: var(--primary-brown);
+
+  /* UI Colors */
+  --body-bg: #F8F9FA;
+  --card-bg: #FFFFFF;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #E0E0E0;
+
+  /* Dark Mode Colors */
+  --dark-body-bg: #1A1A1A;
+  --dark-card-bg: #2D2D2D;
+  --dark-text-primary: #E0E0E0;
+  --dark-text-secondary: #A0A0A0;
+  --dark-border: #404040;
+  --dark-input-bg: #333333;
+  --dark-hover-bg: #404040;
+  
+  /* Transparent Backgrounds */
+  --green-transparent: rgba(37, 211, 102, 0.1);
+  --orange-transparent: rgba(255, 140, 0, 0.1);
+  --brown-transparent: rgba(139, 69, 19, 0.1);
+
+  /* Success/Error States */
+  --success-color: var(--primary-green);
+  --error-color: #DC3545;
+  --warning-color: var(--primary-orange);
+  --info-color: #0DCAF0;
+}

@@ -1,0 +1,272 @@
+{{#extend "title"}}
+    Manufacturers Management
+{{/extend}}
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Manufacturers Management</h1>
+        <div class="header-actions">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addManufacturerModal">
+                <i class="material-icons">add_business</i> Add Manufacturer
+            </button>
+            <button class="btn btn-outline-secondary" onclick="exportManufacturers()">
+                <i class="material-icons">file_download</i> Export
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon bg-primary">
+                    <i class="material-icons">factory</i>
+                </div>
+                <div class="stats-info">
+                    <h4>{{totalManufacturers}}</h4>
+                    <p>Total Manufacturers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon bg-success">
+                    <i class="material-icons">inventory</i>
+                </div>
+                <div class="stats-info">
+                    <h4>{{totalProducts}}</h4>
+                    <p>Total Products</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon bg-info">
+                    <i class="material-icons">local_shipping</i>
+                </div>
+                <div class="stats-info">
+                    <h4>{{activeShipments}}</h4>
+                    <p>Active Shipments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon bg-warning">
+                    <i class="material-icons">star</i>
+                </div>
+                <div class="stats-info">
+                    <h4>{{averageRating}}</h4>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form id="manufacturerFilters" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" name="category">
+                        <option value="">All Categories</option>
+                        {{#each categories}}
+                            <option value="{{this.id}}">{{this.name}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Country</label>
+                    <select class="form-select" name="country">
+                        <option value="">All Countries</option>
+                        {{#each countries}}
+                            <option value="{{this.code}}">{{this.name}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" name="status">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="pending">Pending Verification</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Search</label>
+                    <input type="text" class="form-control" name="search" placeholder="Search manufacturers...">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manufacturers Table -->
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Company Name</th>
+                            <th>Categories</th>
+                            <th>Products</th>
+                            <th>Rating</th>
+                            <th>Country</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each manufacturers}}
+                        <tr>
+                            <td>{{this.id}}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="{{this.logo}}" class="rounded me-2" width="32">
+                                    {{this.companyName}}
+                                </div>
+                            </td>
+                            <td>
+                                {{#each this.categories}}
+                                    <span class="badge bg-info me-1">{{this}}</span>
+                                {{/each}}
+                            </td>
+                            <td>{{this.productsCount}}</td>
+                            <td>
+                                <div class="rating">
+                                    <span class="text-warning">★</span>
+                                    <span>{{this.rating}}</span>
+                                    <small class="text-muted">({{this.reviewsCount}})</small>
+                                </div>
+                            </td>
+                            <td>{{this.country}}</td>
+                            <td><span class="badge bg-{{this.statusColor}}">{{this.status}}</span></td>
+                            <td>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="viewManufacturer('{{this.id}}')">
+                                        <i class="material-icons">visibility</i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success" onclick="editManufacturer('{{this.id}}')">
+                                        <i class="material-icons">edit</i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteManufacturer('{{this.id}}')">
+                                        <i class="material-icons">delete</i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="mt-3">
+                <ul class="pagination justify-content-center">
+                    {{#if pagination.prev}}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{pagination.prev}}">Previous</a>
+                    </li>
+                    {{/if}}
+                    
+                    {{#each pagination.pages}}
+                    <li class="page-item {{#if this.active}}active{{/if}}">
+                        <a class="page-link" href="?page={{this.number}}">{{this.number}}</a>
+                    </li>
+                    {{/each}}
+                    
+                    {{#if pagination.next}}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{pagination.next}}">Next</a>
+                    </li>
+                    {{/if}}
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Add Manufacturer Modal -->
+<div class="modal fade" id="addManufacturerModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Manufacturer</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addManufacturerForm">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" class="form-control" name="companyName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" name="phone" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Country</label>
+                            <select class="form-select" name="country" required>
+                                <option value="">Select Country</option>
+                                {{#each countries}}
+                                    <option value="{{this.code}}">{{this.name}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Categories</label>
+                            <select class="form-select" name="categories" multiple required>
+                                {{#each categories}}
+                                    <option value="{{this.id}}">{{this.name}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" name="address" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Company Logo</label>
+                            <input type="file" class="form-control" name="logo" accept="image/*">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveManufacturer()">Save Manufacturer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manufacturer Details Modal -->
+<div class="modal fade" id="manufacturerDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Manufacturer Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="manufacturerDetails"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/manufacturers.js"></script>

@@ -1,0 +1,93 @@
+/* Password Toggle Button Styles */
+.password-toggle {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: var(--primary-brown);
+}
+
+.password-toggle .material-icons {
+    font-size: 1rem;
+}
+
+/* Form Field Styles */
+.form-floating {
+    margin-bottom: 0.75rem;
+    position: relative;
+}
+
+.form-floating > .form-control {
+    height: calc(2.2rem + 2px);
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.25rem;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.form-floating > .form-control:focus {
+    border-color: var(--primary-brown);
+    box-shadow: 0 0 0 0.25rem var(--brown-transparent);
+}
+
+.form-floating > label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.85rem;
+    pointer-events: none;
+    border: 1px solid transparent;
+    transform-origin: 0 0;
+    transition: opacity .1s ease-in-out,transform .1s ease-in-out;
+    color: var(--text-secondary);
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    opacity: .65;
+    transform: scale(.85) translateY(-0.5rem) translateX(0.15rem);
+    background-color: white;
+    padding: 0 0.5rem;
+    color: var(--primary-brown);
+}
+
+/* Link Styles */
+.forgot-password-link {
+    color: var(--primary-brown);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+}
+
+.forgot-password-link:hover {
+    color: var(--dark-brown);
+    text-decoration: underline;
+}
+
+/* Form Button Spacing */
+.form-button {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Form Footer Links */
+.form-footer-links {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+}

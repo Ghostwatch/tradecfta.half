@@ -1,0 +1,475 @@
+{{!-- Ads Management Interface --}}
+<div class="ads-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h1>
+                <i class="material-icons">campaign</i>
+                Ads Management
+            </h1>
+            <div class="btn-group">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createCampaignModal">
+                    <i class="material-icons">add</i> Create Campaign
+                </button>
+                <button class="btn btn-outline-primary" onclick="manageAudiences()">
+                    <i class="material-icons">groups</i> Audiences
+                </button>
+                <button class="btn btn-outline-primary" onclick="showReports()">
+                    <i class="material-icons">analytics</i> Reports
+                </button>
+            </div>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="material-icons">ads_click</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{activeCampaigns}}</h3>
+                    <p>Active Campaigns</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <i class="material-icons">trending_up</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{totalImpressions}}</h3>
+                    <p>Total Impressions</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <i class="material-icons">monetization_on</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{currency}}{{totalSpend}}</h3>
+                    <p>Total Spend</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Charts -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Campaign Performance</h5>
+                    <div class="btn-group mb-3">
+                        <button class="btn btn-outline-primary active" onclick="updatePerformanceChart('daily')">Daily</button>
+                        <button class="btn btn-outline-primary" onclick="updatePerformanceChart('weekly')">Weekly</button>
+                        <button class="btn btn-outline-primary" onclick="updatePerformanceChart('monthly')">Monthly</button>
+                    </div>
+                    <div style="height: 300px;">
+                        <canvas id="campaignPerformanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Budget Allocation</h5>
+                    <div style="height: 300px;">
+                        <canvas id="budgetAllocationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+        <form id="campaignFilters" class="w-100">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="search-box">
+                        <i class="material-icons">search</i>
+                        <input type="text" name="search" class="form-control" placeholder="Search campaigns...">
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <select name="objective" class="form-select">
+                                <option value="">All Objectives</option>
+                                <option value="Brand_Awareness">Brand Awareness</option>
+                                <option value="Lead_Generation">Lead Generation</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Traffic">Traffic</option>
+                                <option value="Engagement">Engagement</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="status" class="form-select">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Paused">Paused</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Draft">Draft</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="date_range" class="form-select">
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="quarter">This Quarter</option>
+                                <option value="year">This Year</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Date Range (initially hidden) -->
+            <div id="customDateRange" class="row mt-3" style="display: none;">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text">From</span>
+                        <input type="date" name="date_from" class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text">To</span>
+                        <input type="date" name="date_to" class="form-control">
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Campaigns Table -->
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Campaign</th>
+                    <th>Objective</th>
+                    <th>Status</th>
+                    <th>Budget</th>
+                    <th>Spend</th>
+                    <th>Impressions</th>
+                    <th>CTR</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each campaigns}}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="campaign-icon me-2">
+                                <i class="material-icons">{{this.campaign_icon}}</i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">{{this.campaign_name}}</h6>
+                                <small class="text-muted">{{formatDate this.start_date}} - {{formatDate this.end_date}}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge" style="background-color: {{this.objectiveColor}}20; color: {{this.objectiveColor}}">
+                            {{this.campaign_objective}}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge bg-{{this.statusColor}}">{{this.campaign_status}}</span>
+                    </td>
+                    <td>
+                        <div class="budget-info">
+                            <strong>{{this.currency}}{{this.budget_amount}}</strong>
+                            <small class="text-muted d-block">{{this.budget_type}}</small>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="spend-info">
+                            <strong>{{this.currency}}{{this.total_spend}}</strong>
+                            <div class="progress" style="height: 4px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: {{this.spend_percentage}}%"></div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="impressions-info">
+                            {{formatNumber this.impressions}}
+                            {{#if this.impressions_trend_up}}
+                            <i class="material-icons text-success">trending_up</i>
+                            {{else}}
+                            <i class="material-icons text-danger">trending_down</i>
+                            {{/if}}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="ctr-info">
+                            {{this.ctr}}%
+                            <small class="text-muted d-block">{{formatNumber this.clicks}} clicks</small>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewCampaign('{{this.id}}')">
+                                <i class="material-icons">visibility</i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-success" onclick="editCampaign('{{this.id}}')">
+                                <i class="material-icons">edit</i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-warning" onclick="toggleCampaignStatus('{{this.id}}')">
+                                {{#if this.is_active}}
+                                <i class="material-icons">pause</i>
+                                {{else}}
+                                <i class="material-icons">play_arrow</i>
+                                {{/if}}
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteCampaign('{{this.id}}')">
+                                <i class="material-icons">delete</i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <div class="items-per-page">
+            <span>Show:</span>
+            <select class="form-select">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <span>items</span>
+        </div>
+        <nav>
+            <ul class="pagination">
+                {{#if pagination.prev}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.prev}}">Previous</a>
+                </li>
+                {{/if}}
+                {{#each pagination.pages}}
+                <li class="page-item {{#if this.active}}active{{/if}}">
+                    <a class="page-link" href="?page={{this.number}}">{{this.number}}</a>
+                </li>
+                {{/each}}
+                {{#if pagination.next}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.next}}">Next</a>
+                </li>
+                {{/if}}
+            </ul>
+        </nav>
+        <div class="pagination-info">
+            Showing {{pagination.start}} to {{pagination.end}} of {{pagination.total}} campaigns
+        </div>
+    </div>
+</div>
+
+<!-- Create Campaign Modal -->
+<div class="modal fade" id="createCampaignModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Create Campaign</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createCampaignForm">
+                    <!-- Campaign Details -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Campaign Details</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Campaign Name</label>
+                                <input type="text" name="campaign_name" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Campaign Objective</label>
+                                <select name="campaign_objective" class="form-select" required>
+                                    <option value="">Select Objective</option>
+                                    <option value="Brand_Awareness">Brand Awareness</option>
+                                    <option value="Lead_Generation">Lead Generation</option>
+                                    <option value="Sales">Sales</option>
+                                    <option value="Traffic">Traffic</option>
+                                    <option value="Engagement">Engagement</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Campaign Type</label>
+                                <select name="campaign_type" class="form-select" required>
+                                    <option value="">Select Type</option>
+                                    <option value="Search">Search</option>
+                                    <option value="Display">Display</option>
+                                    <option value="Video">Video</option>
+                                    <option value="Social">Social</option>
+                                    <option value="Native">Native</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Campaign Priority</label>
+                                <select name="campaign_priority" class="form-select" required>
+                                    <option value="Normal">Normal</option>
+                                    <option value="High">High</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Budget & Schedule -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Budget & Schedule</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Budget Type</label>
+                                <select name="budget_type" class="form-select" required>
+                                    <option value="Daily">Daily Budget</option>
+                                    <option value="Total">Total Budget</option>
+                                    <option value="Lifetime">Lifetime Budget</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Budget Amount</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">{{currency}}</span>
+                                    <input type="number" name="budget_amount" class="form-control" step="0.01" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Start Date</label>
+                                <input type="datetime-local" name="start_date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">End Date</label>
+                                <input type="datetime-local" name="end_date" class="form-control">
+                                <small class="text-muted">Leave empty for continuous campaign</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Targeting -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Targeting</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Target Audience</label>
+                            <select name="target_audience" class="form-select" multiple>
+                                {{#each audiences}}
+                                <option value="{{this.id}}">{{this.name}} ({{this.size}} users)</option>
+                                {{/each}}
+                            </select>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Locations</label>
+                                <select name="target_locations" class="form-select" multiple>
+                                    {{#each locations}}
+                                    <option value="{{this.id}}">{{this.name}}</option>
+                                    {{/each}}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Devices</label>
+                                <select name="target_devices" class="form-select" multiple>
+                                    <option value="desktop">Desktop</option>
+                                    <option value="mobile">Mobile</option>
+                                    <option value="tablet">Tablet</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bid Strategy -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Bidding</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Bid Strategy</label>
+                                <select name="bid_strategy" class="form-select" required>
+                                    <option value="Auto">Automatic Bidding</option>
+                                    <option value="Manual">Manual CPC</option>
+                                    <option value="CPA">Target CPA</option>
+                                    <option value="ROAS">Target ROAS</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 manual-bid" style="display: none;">
+                                <label class="form-label">Manual Bid</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">{{currency}}</span>
+                                    <input type="number" name="manual_bid_amount" class="form-control" step="0.01">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveCampaign()">Create Campaign</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Campaign Details Modal -->
+<div class="modal fade" id="campaignDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Campaign Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="campaignDetails">
+                <!-- Campaign details will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Audience Management Modal -->
+<div class="modal fade" id="audienceModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Manage Audiences</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="audience-list">
+                    <!-- Audience list will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reports Modal -->
+<div class="modal fade" id="reportsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Campaign Reports</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="reports-list">
+                    <!-- Reports list will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

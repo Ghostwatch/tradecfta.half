@@ -1,0 +1,111 @@
+/* Button Variants */
+.btn-primary {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--dark-green);
+    border-color: var(--dark-green);
+    box-shadow: 0 0 0 0.25rem var(--green-transparent);
+}
+
+.btn-secondary {
+    background-color: var(--primary-orange);
+    border-color: var(--primary-orange);
+    color: white;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background-color: var(--dark-orange);
+    border-color: var(--dark-orange);
+    box-shadow: 0 0 0 0.25rem var(--orange-transparent);
+}
+
+.btn-accent {
+    background-color: var(--primary-brown);
+    border-color: var(--primary-brown);
+    color: white;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    background-color: var(--dark-brown);
+    border-color: var(--dark-brown);
+    box-shadow: 0 0 0 0.25rem var(--brown-transparent);
+}
+
+/* Outline Button Variants */
+.btn-outline-primary {
+    color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+.btn-outline-secondary {
+    color: var(--primary-orange);
+    border-color: var(--primary-orange);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background-color: var(--primary-orange);
+    border-color: var(--primary-orange);
+    color: white;
+}
+
+.btn-outline-accent {
+    color: var(--primary-brown);
+    border-color: var(--primary-brown);
+}
+
+.btn-outline-accent:hover,
+.btn-outline-accent:focus {
+    background-color: var(--primary-brown);
+    border-color: var(--primary-brown);
+    color: white;
+}
+
+/* Light Button Variants */
+.btn-light-primary {
+    background-color: var(--green-transparent);
+    color: var(--primary-green);
+    border: none;
+}
+
+.btn-light-primary:hover {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+.btn-light-secondary {
+    background-color: var(--orange-transparent);
+    color: var(--primary-orange);
+    border: none;
+}
+
+.btn-light-secondary:hover {
+    background-color: var(--primary-orange);
+    color: white;
+}
+
+.btn-light-accent {
+    background-color: var(--brown-transparent);
+    color: var(--primary-brown);
+    border: none;
+}
+
+.btn-light-accent:hover {
+    background-color: var(--primary-brown);
+    color: white;
+}

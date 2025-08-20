@@ -1,0 +1,280 @@
+<!-- Main Dashboard Overview -->
+<div class="dashboard-container page-transition">
+    <!-- Quick Actions Bar -->
+    <div class="quick-actions-bar mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h1 class="page-title">Dashboard Overview</h1>
+            <div class="quick-actions">
+                <button class="btn btn-primary btn-icon" data-bs-toggle="modal" data-bs-target="#newOrderModal">
+                    <i class="material-icons">add_shopping_cart</i>
+                    <span>New Order</span>
+                </button>
+                <button class="btn btn-success btn-icon" data-bs-toggle="modal" data-bs-target="#newProductModal">
+                    <i class="material-icons">inventory_2</i>
+                    <span>Add Product</span>
+                </button>
+                <button class="btn btn-warning btn-icon" data-bs-toggle="modal" data-bs-target="#newCampaignModal">
+                    <i class="material-icons">campaign</i>
+                    <span>New Campaign</span>
+                </button>
+                <button class="btn btn-info btn-icon" data-bs-toggle="modal" data-bs-target="#newArticleModal">
+                    <i class="material-icons">article</i>
+                    <span>New Article</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Stats Overview -->
+    <div class="row g-4 mb-4">
+        <!-- Users Overview -->
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="dashboard-card stats-card card-hover">
+                <div class="stats-header">
+                    <div class="icon-wrapper bg-green-transparent">
+                        <i class="material-icons text-success">people</i>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-link" data-bs-toggle="dropdown">
+                            <i class="material-icons">more_vert</i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/users">View All Users</a></li>
+                            <li><a class="dropdown-item" href="/users/new">Add User</a></li>
+                            <li><a class="dropdown-item" href="/users/reports">User Reports</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="stats-content">
+                    <div class="stats-data" id="usersStats">
+                        <h3 class="stats-value">Loading...</h3>
+                        <p class="stats-label">Total Users</p>
+                    </div>
+                    <div class="stats-footer">
+                        <div class="trend-indicator">
+                            <i class="material-icons">trending_up</i>
+                            <span class="trend-value">+<span id="userGrowth">0</span>%</span>
+                        </div>
+                        <small class="text-muted">vs last month</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Overview -->
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="dashboard-card stats-card card-hover">
+                <div class="stats-header">
+                    <div class="icon-wrapper bg-orange-transparent">
+                        <i class="material-icons text-warning">shopping_cart</i>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-link" data-bs-toggle="dropdown">
+                            <i class="material-icons">more_vert</i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/orders">View All Orders</a></li>
+                            <li><a class="dropdown-item" href="/orders/pending">Pending Orders</a></li>
+                            <li><a class="dropdown-item" href="/orders/reports">Order Reports</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="stats-content">
+                    <div class="stats-data" id="ordersStats">
+                        <h3 class="stats-value">Loading...</h3>
+                        <p class="stats-label">Active Orders</p>
+                    </div>
+                    <div class="stats-footer">
+                        <div class="pending-orders">
+                            <span id="pendingOrders">0</span> pending
+                        </div>
+                        <div class="delivery-status">
+                            <span id="inTransit">0</span> in transit
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue Overview -->
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="dashboard-card stats-card card-hover">
+                <div class="stats-header">
+                    <div class="icon-wrapper bg-green-transparent">
+                        <i class="material-icons text-success">payments</i>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-link" data-bs-toggle="dropdown">
+                            <i class="material-icons">more_vert</i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/finance">Financial Overview</a></li>
+                            <li><a class="dropdown-item" href="/finance/transactions">Transactions</a></li>
+                            <li><a class="dropdown-item" href="/finance/reports">Financial Reports</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="stats-content">
+                    <div class="stats-data" id="revenueStats">
+                        <h3 class="stats-value">Loading...</h3>
+                        <p class="stats-label">Total Revenue</p>
+                    </div>
+                    <div class="stats-footer">
+                        <div class="trend-indicator">
+                            <i class="material-icons">trending_up</i>
+                            <span class="trend-value">+<span id="revenueGrowth">0</span>%</span>
+                        </div>
+                        <small class="text-muted">vs last month</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Campaign Performance -->
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="dashboard-card stats-card card-hover">
+                <div class="stats-header">
+                    <div class="icon-wrapper bg-orange-transparent">
+                        <i class="material-icons text-warning">campaign</i>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-link" data-bs-toggle="dropdown">
+                            <i class="material-icons">more_vert</i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/ads/campaigns">View Campaigns</a></li>
+                            <li><a class="dropdown-item" href="/ads/analytics">Campaign Analytics</a></li>
+                            <li><a class="dropdown-item" href="/ads/reports">Campaign Reports</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="stats-content">
+                    <div class="stats-data" id="campaignStats">
+                        <h3 class="stats-value">Loading...</h3>
+                        <p class="stats-label">Active Campaigns</p>
+                    </div>
+                    <div class="stats-footer">
+                        <div class="performance-indicator">
+                            <span id="clickThrough">0</span>% CTR
+                        </div>
+                        <div class="campaign-budget">
+                            $<span id="adSpend">0</span> spent
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity & Analytics Section -->
+    <div class="row g-4 mb-4">
+        <!-- Recent Orders Table -->
+        <div class="col-12 col-xl-8">
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">Recent Orders</h5>
+                    <div class="header-actions">
+                        <button class="btn btn-outline-primary btn-sm" onclick="refreshOrders()">
+                            <i class="material-icons">refresh</i>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="exportOrders()">
+                            <i class="material-icons">download</i>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover" id="recentOrdersTable">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Products</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="text-center">Loading orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Timeline -->
+        <div class="col-12 col-xl-4">
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">Recent Activity</h5>
+                    <div class="header-actions">
+                        <button class="btn btn-outline-primary btn-sm" onclick="refreshActivity()">
+                            <i class="material-icons">refresh</i>
+                        </button>
+                    </div>
+                </div>
+                <div class="activity-timeline" id="activityTimeline">
+                    <div class="text-center py-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts & Analytics -->
+    <div class="row g-4">
+        <!-- Sales Trends -->
+        <div class="col-12 col-xl-8">
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">Sales Analytics</h5>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline-secondary btn-sm active" onclick="updateChart('weekly')">Weekly</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="updateChart('monthly')">Monthly</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="updateChart('yearly')">Yearly</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="salesTrendsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Products -->
+        <div class="col-12 col-xl-4">
+            <div class="dashboard-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">Top Products</h5>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+                            This Month
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="updateTopProducts('week')">This Week</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="updateTopProducts('month')">This Month</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="updateTopProducts('year')">This Year</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="product-list" id="topProductsList">
+                    <div class="text-center py-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add necessary modals -->
+{{> modals/new-order-modal}}
+{{> modals/new-product-modal}}
+{{> modals/new-campaign-modal}}
+{{> modals/new-article-modal}}

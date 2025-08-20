@@ -1,0 +1,264 @@
+{{#extend "title"}}
+    Users Management
+{{/extend}}
+
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Users Management</h1>
+        <div class="header-actions">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                <i class="material-icons">person_add</i> Add New User
+            </button>
+            <button class="btn btn-outline-secondary" onclick="exportUsers()">
+                <i class="material-icons">file_download</i> Export
+            </button>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon bg-primary">
+                    <i class="material-icons">groups</i>
+                </div>
+                <div class="stats-info">
+                    <h4>{{totalUsers}}</h4>
+                    <p>Total Users</p>
+                </div>
+                <div class="stats-trend up">
+                    <i class="material-icons">trending_up</i>
+                    <span>{{userGrowth}}%</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon bg-success">
+                    <i class="material-icons">factory</i>
+                </div>
+                <div class="stats-info">
+                    <h4>{{manufacturersCount}}</h4>
+                    <p>Manufacturers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon bg-info">
+                    <i class="material-icons">local_shipping</i>
+                </div>
+                <div class="stats-info">
+                    <h4>{{logisticsCount}}</h4>
+                    <p>Logistics Providers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card">
+                <div class="stats-icon bg-warning">
+                    <i class="material-icons">shopping_bag</i>
+                </div>
+                <div class="stats-info">
+                    <h4>{{customersCount}}</h4>
+                    <p>Customers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form id="userFilters" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">User Type</label>
+                    <select class="form-select" name="userType">
+                        <option value="">All Types</option>
+                        <option value="manufacturer">Manufacturer</option>
+                        <option value="logistics">Logistics Provider</option>
+                        <option value="customer">Customer</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" name="status">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="pending">Pending</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Country</label>
+                    <select class="form-select" name="country">
+                        <option value="">All Countries</option>
+                        {{#each countries}}
+                            <option value="{{this.code}}">{{this.name}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Search</label>
+                    <input type="text" class="form-control" name="search" placeholder="Search users...">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Email</th>
+                            <th>Country</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each users}}
+                        <tr>
+                            <td>{{this.id}}</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="{{this.avatar}}" class="rounded-circle me-2" width="32">
+                                    {{this.name}}
+                                </div>
+                            </td>
+                            <td><span class="badge bg-{{this.typeColor}}">{{this.type}}</span></td>
+                            <td>{{this.email}}</td>
+                            <td>{{this.country}}</td>
+                            <td><span class="badge bg-{{this.statusColor}}">{{this.status}}</span></td>
+                            <td>{{formatDate this.joinedDate}}</td>
+                            <td>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="viewUser('{{this.id}}')">
+                                        <i class="material-icons">visibility</i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success" onclick="editUser('{{this.id}}')">
+                                        <i class="material-icons">edit</i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteUser('{{this.id}}')">
+                                        <i class="material-icons">delete</i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="mt-3">
+                <ul class="pagination justify-content-center">
+                    {{#if pagination.prev}}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{pagination.prev}}">Previous</a>
+                    </li>
+                    {{/if}}
+                    
+                    {{#each pagination.pages}}
+                    <li class="page-item {{#if this.active}}active{{/if}}">
+                        <a class="page-link" href="?page={{this.number}}">{{this.number}}</a>
+                    </li>
+                    {{/each}}
+                    
+                    {{#if pagination.next}}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{pagination.next}}">Next</a>
+                    </li>
+                    {{/if}}
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal fade" id="addUserModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" name="firstName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" name="lastName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" name="phone">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">User Type</label>
+                            <select class="form-select" name="userType" required>
+                                <option value="">Select Type</option>
+                                <option value="manufacturer">Manufacturer</option>
+                                <option value="logistics">Logistics Provider</option>
+                                <option value="customer">Customer</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Country</label>
+                            <select class="form-select" name="country" required>
+                                <option value="">Select Country</option>
+                                {{#each countries}}
+                                    <option value="{{this.code}}">{{this.name}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" name="address">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveUser()">Save User</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Details Modal -->
+<div class="modal fade" id="userDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">User Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="userDetails"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/users.js"></script>

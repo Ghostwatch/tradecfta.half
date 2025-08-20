@@ -1,0 +1,400 @@
+{{!-- Blog Management Interface --}}
+<div class="blog-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h1>
+                <i class="material-icons">article</i>
+                Blog Management
+            </h1>
+            <div class="btn-group">
+                <button class="btn btn-success" onclick="createArticle()">
+                    <i class="material-icons">post_add</i> New Article
+                </button>
+                <button class="btn btn-outline-primary" onclick="manageCategories()">
+                    <i class="material-icons">category</i> Categories
+                </button>
+                <button class="btn btn-outline-primary" onclick="showWorkflow()">
+                    <i class="material-icons">assignment</i> Workflow
+                </button>
+            </div>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="material-icons">library_books</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{totalArticles}}</h3>
+                    <p>Total Articles</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <i class="material-icons">pending</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{draftArticles}}</h3>
+                    <p>Draft Articles</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <i class="material-icons">trending_up</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{monthlyViews}}</h3>
+                    <p>Monthly Views</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Charts -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Article Performance</h5>
+                    <div class="btn-group mb-3">
+                        <button class="btn btn-outline-primary active" onclick="updatePerformanceChart('weekly')">Weekly</button>
+                        <button class="btn btn-outline-primary" onclick="updatePerformanceChart('monthly')">Monthly</button>
+                        <button class="btn btn-outline-primary" onclick="updatePerformanceChart('yearly')">Yearly</button>
+                    </div>
+                    <div style="height: 300px;">
+                        <canvas id="articlePerformanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Category Distribution</h5>
+                    <div style="height: 300px;">
+                        <canvas id="categoryDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+        <form id="articleFilters" class="w-100">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="search-box">
+                        <i class="material-icons">search</i>
+                        <input type="text" name="search" class="form-control" placeholder="Search articles...">
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <select name="category" class="form-select">
+                                <option value="">All Categories</option>
+                                {{#each categories}}
+                                <option value="{{this.id}}">{{this.name}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="status" class="form-select">
+                                <option value="">All Status</option>
+                                <option value="Draft">Draft</option>
+                                <option value="Published">Published</option>
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="Archived">Archived</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="author" class="form-select">
+                                <option value="">All Authors</option>
+                                {{#each authors}}
+                                <option value="{{this.id}}">{{this.name}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="sortBy" class="form-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="views">Most Views</option>
+                                <option value="comments">Most Comments</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Articles Table -->
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Article</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Published Date</th>
+                    <th>Views</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each articles}}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            {{#if this.featured_image_url}}
+                            <img src="{{this.featured_image_url}}" class="rounded me-2" width="48" height="48" alt="{{this.title}}">
+                            {{else}}
+                            <div class="placeholder-image me-2">
+                                <i class="material-icons">article</i>
+                            </div>
+                            {{/if}}
+                            <div>
+                                <h6 class="mb-0">{{this.article_title}}</h6>
+                                <small class="text-muted">{{truncate this.article_summary 60}}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="{{this.author_avatar}}" class="rounded-circle me-2" width="24" height="24" alt="{{this.author_name}}">
+                            {{this.author_name}}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge" style="background-color: {{this.category_color}}20; color: {{this.category_color}}">
+                            {{this.category_name}}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge bg-{{this.statusColor}}">{{this.publication_status}}</span>
+                    </td>
+                    <td>
+                        {{#if this.publication_date}}
+                        {{formatDate this.publication_date}}
+                        {{else}}
+                        -
+                        {{/if}}
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <i class="material-icons text-muted me-1">visibility</i>
+                            {{this.view_count}}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-primary" onclick="previewArticle('{{this.id}}')">
+                                <i class="material-icons">visibility</i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-success" onclick="editArticle('{{this.id}}')">
+                                <i class="material-icons">edit</i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-info" onclick="articleStats('{{this.id}}')">
+                                <i class="material-icons">analytics</i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="deleteArticle('{{this.id}}')">
+                                <i class="material-icons">delete</i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <div class="items-per-page">
+            <span>Show:</span>
+            <select class="form-select">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <span>items</span>
+        </div>
+        <nav>
+            <ul class="pagination">
+                {{#if pagination.prev}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.prev}}">Previous</a>
+                </li>
+                {{/if}}
+                {{#each pagination.pages}}
+                <li class="page-item {{#if this.active}}active{{/if}}">
+                    <a class="page-link" href="?page={{this.number}}">{{this.number}}</a>
+                </li>
+                {{/each}}
+                {{#if pagination.next}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.next}}">Next</a>
+                </li>
+                {{/if}}
+            </ul>
+        </nav>
+        <div class="pagination-info">
+            Showing {{pagination.start}} to {{pagination.end}} of {{pagination.total}} articles
+        </div>
+    </div>
+</div>
+
+<!-- Category Management Modal -->
+<div class="modal fade" id="categoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Manage Categories</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="categoryForm">
+                    <div class="mb-3">
+                        <label class="form-label">Category Name</label>
+                        <input type="text" name="category_name" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Parent Category</label>
+                        <select name="parent_category_id" class="form-select">
+                            <option value="">None</option>
+                            {{#each categories}}
+                            <option value="{{this.id}}">{{this.name}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="category_description" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Color</label>
+                            <input type="color" name="category_color" class="form-control form-control-color" value="#2196F3">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Icon</label>
+                            <input type="text" name="category_icon" class="form-control" placeholder="Material icon name">
+                        </div>
+                    </div>
+                </form>
+                
+                <hr>
+                
+                <div class="category-list">
+                    <h6 class="mb-3">Existing Categories</h6>
+                    <div class="list-group">
+                        {{#each categories}}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="material-icons" style="color: {{this.color}}">{{this.icon}}</i>
+                                <span>{{this.name}}</span>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="editCategory('{{this.id}}')">
+                                    <i class="material-icons">edit</i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteCategory('{{this.id}}')">
+                                    <i class="material-icons">delete</i>
+                                </button>
+                            </div>
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-success" onclick="saveCategory()">Save Category</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Article Statistics Modal -->
+<div class="modal fade" id="statsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Article Statistics</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="articleStats">
+                <!-- Article statistics will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Editorial Workflow Modal -->
+<div class="modal fade" id="workflowModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editorial Workflow</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="workflow-board">
+                    <div class="workflow-column">
+                        <h6>Draft</h6>
+                        <div class="workflow-items" data-status="Draft">
+                            {{#each draftArticles}}
+                            <div class="workflow-item" draggable="true" data-id="{{this.id}}">
+                                <h6>{{this.title}}</h6>
+                                <p>{{this.author}}</p>
+                                <small>{{formatDate this.updated_at}}</small>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                    <div class="workflow-column">
+                        <h6>Review</h6>
+                        <div class="workflow-items" data-status="Review">
+                            {{#each reviewArticles}}
+                            <div class="workflow-item" draggable="true" data-id="{{this.id}}">
+                                <h6>{{this.title}}</h6>
+                                <p>{{this.author}}</p>
+                                <small>{{formatDate this.updated_at}}</small>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                    <div class="workflow-column">
+                        <h6>Ready</h6>
+                        <div class="workflow-items" data-status="Ready">
+                            {{#each readyArticles}}
+                            <div class="workflow-item" draggable="true" data-id="{{this.id}}">
+                                <h6>{{this.title}}</h6>
+                                <p>{{this.author}}</p>
+                                <small>{{formatDate this.updated_at}}</small>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                    <div class="workflow-column">
+                        <h6>Published</h6>
+                        <div class="workflow-items" data-status="Published">
+                            {{#each publishedArticles}}
+                            <div class="workflow-item" data-id="{{this.id}}">
+                                <h6>{{this.title}}</h6>
+                                <p>{{this.author}}</p>
+                                <small>{{formatDate this.publication_date}}</small>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

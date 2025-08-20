@@ -1,0 +1,76 @@
+<!-- Top Navigation -->
+<nav class="top-nav">
+    <div class="d-flex justify-content-between align-items-center p-3">
+        <!-- Left Side -->
+        <div class="d-flex align-items-center">
+            <button class="btn btn-link sidebar-toggle">
+                <i class="material-icons">menu</i>
+            </button>
+            <div class="search-bar ms-3">
+                <div class="input-group">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="material-icons">search</i>
+                    </span>
+                    <input type="text" class="form-control border-start-0" placeholder="Search...">
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="d-flex align-items-center">
+            <!-- Notifications -->
+            <div class="dropdown me-3">
+                <button class="btn btn-link position-relative" data-bs-toggle="dropdown">
+                    <i class="material-icons">notifications</i>
+                    {{#if notificationCount}}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {{notificationCount}}
+                    </span>
+                    {{/if}}
+                </button>
+                <div class="dropdown-menu dropdown-menu-end notification-menu">
+                    <h6 class="dropdown-header">Notifications</h6>
+                    {{#each notifications}}
+                    <a class="dropdown-item" href="{{this.link}}">
+                        <div class="notification-item">
+                            <div class="icon-wrapper {{this.type}}">
+                                <i class="material-icons">{{this.icon}}</i>
+                            </div>
+                            <div class="notification-content">
+                                <p class="message">{{this.message}}</p>
+                                <small class="time">{{this.time}}</small>
+                            </div>
+                        </div>
+                    </a>
+                    {{/each}}
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item text-center" href="/notifications">View All</a>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div class="dropdown">
+                <button class="btn btn-link d-flex align-items-center" data-bs-toggle="dropdown">
+                    <img src="{{user.profilePicture}}" alt="Profile" class="rounded-circle me-2" width="32">
+                    <span class="d-none d-md-block">{{user.name}}</span>
+                    <i class="material-icons ms-1">arrow_drop_down</i>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end">
+                    <a class="dropdown-item" href="/profile">
+                        <i class="material-icons me-2">person</i>
+                        Profile
+                    </a>
+                    <a class="dropdown-item" href="/settings">
+                        <i class="material-icons me-2">settings</i>
+                        Settings
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item text-danger" href="/logout">
+                        <i class="material-icons me-2">exit_to_app</i>
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

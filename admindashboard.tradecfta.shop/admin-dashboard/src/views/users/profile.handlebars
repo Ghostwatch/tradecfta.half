@@ -1,0 +1,505 @@
+{{! User Profile Management View }}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Profile Overview Card -->
+        <div class="col-md-4">
+            <div class="card profile-card">
+                <div class="card-body text-center">
+                    <div class="profile-image-container mb-3">
+                        <img src="{{user.profile_picture_url}}" alt="Profile Picture" class="rounded-circle profile-image">
+                        <button class="btn btn-sm btn-light change-photo-btn" data-bs-toggle="modal" data-bs-target="#changePhotoModal">
+                            <i class="material-icons">photo_camera</i>
+                        </button>
+                    </div>
+                    <h4 class="card-title">{{user.display_name}}</h4>
+                    <p class="text-muted">{{user.user_type}}</p>
+                    <div class="user-status {{user.account_status}}">
+                        <span class="status-indicator"></span>
+                        {{user.account_status}}
+                    </div>
+                    <div class="verification-badges mt-3">
+                        {{#if user.email_verified}}
+                        <span class="badge bg-success" title="Email Verified">
+                            <i class="material-icons">check_circle</i> Email
+                        </span>
+                        {{/if}}
+                        {{#if user.phone_verified}}
+                        <span class="badge bg-success" title="Phone Verified">
+                            <i class="material-icons">check_circle</i> Phone
+                        </span>
+                        {{/if}}
+                        {{#if user.two_factor_enabled}}
+                        <span class="badge bg-primary" title="2FA Enabled">
+                            <i class="material-icons">security</i> 2FA
+                        </span>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Actions</h5>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#securitySettingsModal">
+                            <i class="material-icons">security</i> Security Settings
+                        </button>
+                        <button class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#notificationSettingsModal">
+                            <i class="material-icons">notifications</i> Notification Preferences
+                        </button>
+                        <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#apiKeysModal">
+                            <i class="material-icons">vpn_key</i> API Keys
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Details -->
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#personalInfo">
+                                <i class="material-icons">person</i> Personal Info
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#companyInfo">
+                                <i class="material-icons">business</i> Company Info
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#security">
+                                <i class="material-icons">security</i> Security
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#preferences">
+                                <i class="material-icons">settings</i> Preferences
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content mt-3">
+                        <!-- Personal Info Tab -->
+                        <div class="tab-pane fade show active" id="personalInfo">
+                            <form id="personalInfoForm" class="needs-validation" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">First Name</label>
+                                        <input type="text" class="form-control" name="firstName" value="{{user.first_name}}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" name="lastName" value="{{user.last_name}}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Display Name</label>
+                                        <input type="text" class="form-control" name="displayName" value="{{user.display_name}}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" name="email" value="{{user.email_address}}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" name="phone" value="{{user.primary_phone}}">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Address</label>
+                                        <textarea class="form-control" name="address" rows="3">{{user.business_address}}</textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="material-icons">save</i> Save Changes
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Company Info Tab -->
+                        <div class="tab-pane fade" id="companyInfo">
+                            <form id="companyInfoForm" class="needs-validation" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Company Name</label>
+                                        <input type="text" class="form-control" name="companyName" value="{{company.company_name}}" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Registration Number</label>
+                                        <input type="text" class="form-control" name="registrationNumber" value="{{company.company_registration_number}}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Tax ID/VAT Number</label>
+                                        <input type="text" class="form-control" name="taxId" value="{{company.tax_id_vat_number}}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Industry Type</label>
+                                        <select class="form-select" name="industryType" required>
+                                            <option value="">Select Industry</option>
+                                            {{#each industries}}
+                                            <option value="{{this}}" {{#if (eq this ../company.industry_type)}}selected{{/if}}>{{this}}</option>
+                                            {{/each}}
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Company Size</label>
+                                        <select class="form-select" name="companySize">
+                                            {{#each companySizes}}
+                                            <option value="{{this}}" {{#if (eq this ../company.company_size)}}selected{{/if}}>{{this}}</option>
+                                            {{/each}}
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Company Description</label>
+                                        <textarea class="form-control" name="companyDescription" rows="3">{{company.company_description}}</textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="material-icons">save</i> Save Company Info
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div class="tab-pane fade" id="security">
+                            <div class="security-settings">
+                                <h5>Two-Factor Authentication</h5>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-0">2FA Status</h6>
+                                                <p class="text-muted mb-0">{{#if user.two_factor_enabled}}Enabled{{else}}Disabled{{/if}}</p>
+                                            </div>
+                                            <button class="btn btn-primary" onclick="toggle2FA()">
+                                                {{#if user.two_factor_enabled}}Disable{{else}}Enable{{/if}} 2FA
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Password Settings</h5>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <form id="changePasswordForm" class="needs-validation" novalidate>
+                                            <div class="mb-3">
+                                                <label class="form-label">Current Password</label>
+                                                <input type="password" class="form-control" name="currentPassword" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">New Password</label>
+                                                <input type="password" class="form-control" name="newPassword" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Confirm New Password</label>
+                                                <input type="password" class="form-control" name="confirmPassword" required>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="material-icons">lock</i> Change Password
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <h5>Login History</h5>
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>IP Address</th>
+                                                <th>Device</th>
+                                                <th>Location</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {{#each loginHistory}}
+                                            <tr>
+                                                <td>{{formatDate this.login_date}}</td>
+                                                <td>{{this.ip_address}}</td>
+                                                <td>{{this.device}}</td>
+                                                <td>{{this.location}}</td>
+                                                <td>
+                                                    <span class="badge bg-{{#if this.success}}success{{else}}danger{{/if}}">
+                                                        {{#if this.success}}Success{{else}}Failed{{/if}}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            {{/each}}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preferences Tab -->
+                        <div class="tab-pane fade" id="preferences">
+                            <form id="preferencesForm">
+                                <h5>Notification Settings</h5>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Email Notifications</label>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" name="emailOrderUpdates" {{#if preferences.email_order_updates}}checked{{/if}}>
+                                                <label class="form-check-label">Order Updates</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" name="emailProductUpdates" {{#if preferences.email_product_updates}}checked{{/if}}>
+                                                <label class="form-check-label">Product Updates</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" name="emailNewsletter" {{#if preferences.email_newsletter}}checked{{/if}}>
+                                                <label class="form-check-label">Newsletter</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">SMS Notifications</label>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" name="smsOrderUpdates" {{#if preferences.sms_order_updates}}checked{{/if}}>
+                                                <label class="form-check-label">Order Updates</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input" name="smsSecurityAlerts" {{#if preferences.sms_security_alerts}}checked{{/if}}>
+                                                <label class="form-check-label">Security Alerts</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5>Display Settings</h5>
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Language</label>
+                                            <select class="form-select" name="language">
+                                                {{#each languages}}
+                                                <option value="{{this.code}}" {{#if (eq this.code ../preferences.language)}}selected{{/if}}>{{this.name}}</option>
+                                                {{/each}}
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Time Zone</label>
+                                            <select class="form-select" name="timezone">
+                                                {{#each timezones}}
+                                                <option value="{{this}}" {{#if (eq this ../preferences.timezone)}}selected{{/if}}>{{this}}</option>
+                                                {{/each}}
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Date Format</label>
+                                            <select class="form-select" name="dateFormat">
+                                                {{#each dateFormats}}
+                                                <option value="{{this}}" {{#if (eq this ../preferences.date_format)}}selected{{/if}}>{{this}}</option>
+                                                {{/each}}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="material-icons">save</i> Save Preferences
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Photo Modal -->
+<div class="modal fade" id="changePhotoModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Change Profile Photo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="profilePhotoForm">
+                    <div class="mb-3">
+                        <label class="form-label">Upload New Photo</label>
+                        <input type="file" class="form-control" name="profilePhoto" accept="image/*" required>
+                    </div>
+                    <div id="photoPreview" class="text-center mb-3"></div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="material-icons">cloud_upload</i> Upload Photo
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Security Settings Modal -->
+<div class="modal fade" id="securitySettingsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Security Settings</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Security Questions -->
+                <h6>Security Questions</h6>
+                <form id="securityQuestionsForm">
+                    {{#each securityQuestions}}
+                    <div class="mb-3">
+                        <label class="form-label">Question {{add @index 1}}</label>
+                        <select class="form-select mb-2" name="question{{add @index 1}}">
+                            {{#each ../availableQuestions}}
+                            <option value="{{this}}" {{#if (eq this ../question)}}selected{{/if}}>{{this}}</option>
+                            {{/each}}
+                        </select>
+                        <input type="password" class="form-control" name="answer{{add @index 1}}" placeholder="Your answer" required>
+                    </div>
+                    {{/each}}
+                    <button type="submit" class="btn btn-primary">Save Security Questions</button>
+                </form>
+                
+                <hr>
+                
+                <!-- Device Management -->
+                <h6>Registered Devices</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Device</th>
+                                <th>Last Used</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each registeredDevices}}
+                            <tr>
+                                <td>{{this.device_name}}</td>
+                                <td>{{formatDate this.last_used}}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger" onclick="removeDevice('{{this.device_id}}')">
+                                        <i class="material-icons">delete</i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Settings Modal -->
+<div class="modal fade" id="notificationSettingsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Notification Settings</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="notificationSettingsForm">
+                    <div class="mb-3">
+                        <label class="form-label">Push Notifications</label>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="pushOrderUpdates" {{#if preferences.push_order_updates}}checked{{/if}}>
+                            <label class="form-check-label">Order Updates</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="pushSecurityAlerts" {{#if preferences.push_security_alerts}}checked{{/if}}>
+                            <label class="form-check-label">Security Alerts</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" name="pushNewMessages" {{#if preferences.push_new_messages}}checked{{/if}}>
+                            <label class="form-check-label">New Messages</label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Quiet Hours</label>
+                        <div class="row">
+                            <div class="col-6">
+                                <label class="form-label">Start Time</label>
+                                <input type="time" class="form-control" name="quietHoursStart" value="{{preferences.quiet_hours_start}}">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">End Time</label>
+                                <input type="time" class="form-control" name="quietHoursEnd" value="{{preferences.quiet_hours_end}}">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Save Notification Settings</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- API Keys Modal -->
+<div class="modal fade" id="apiKeysModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">API Keys</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex justify-content-between mb-3">
+                    <h6>Your API Keys</h6>
+                    <button class="btn btn-primary btn-sm" onclick="generateNewApiKey()">
+                        <i class="material-icons">add</i> Generate New Key
+                    </button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Key Name</th>
+                                <th>Created</th>
+                                <th>Last Used</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each apiKeys}}
+                            <tr>
+                                <td>{{this.key_name}}</td>
+                                <td>{{formatDate this.created_at}}</td>
+                                <td>{{formatDate this.last_used}}</td>
+                                <td>
+                                    <span class="badge bg-{{#if this.is_active}}success{{else}}danger{{/if}}">
+                                        {{#if this.is_active}}Active{{else}}Inactive{{/if}}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="viewApiKey('{{this.key_id}}')">
+                                        <i class="material-icons">visibility</i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="revokeApiKey('{{this.key_id}}')">
+                                        <i class="material-icons">delete</i>
+                                    </button>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

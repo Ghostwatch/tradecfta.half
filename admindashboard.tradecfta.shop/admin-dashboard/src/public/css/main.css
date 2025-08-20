@@ -1,0 +1,182 @@
+:root {
+    /* Primary Colors */
+    --primary-green: #2E7D32;
+    --primary-orange: #F57C00;
+    --primary-brown: #795548;
+
+    /* Secondary Colors */
+    --light-green: #81C784;
+    --light-orange: #FFB74D;
+    --light-brown: #A1887F;
+
+    /* Background Colors */
+    --bg-light: #F5F5F5;
+    --bg-dark: #212121;
+    --bg-green-transparent: rgba(46, 125, 50, 0.1);
+    --bg-orange-transparent: rgba(245, 124, 0, 0.1);
+
+    /* Text Colors */
+    --text-dark: #212121;
+    --text-light: #FFFFFF;
+    --text-muted: #757575;
+
+    /* Status Colors */
+    --success: #43A047;
+    --warning: #FFA000;
+    --error: #D32F2F;
+    --info: #1976D2;
+}
+
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 260px;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar-logo {
+    padding: 1rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-menu {
+    padding: 1rem 0;
+}
+
+.menu-item {
+    padding: 0.75rem 1rem;
+    color: var(--text-light);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 0.25rem 0;
+}
+
+.menu-item:hover {
+    background-color: var(--primary-green);
+}
+
+.menu-item.active {
+    background-color: var(--primary-orange);
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    background-color: var(--bg-light);
+}
+
+/* Cards */
+.dashboard-card {
+    background: var(--text-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.btn-secondary {
+    background-color: var(--primary-orange);
+    border-color: var(--primary-orange);
+}
+
+.btn-tertiary {
+    background-color: var(--primary-brown);
+    border-color: var(--primary-brown);
+}
+
+/* Tables */
+.table-custom {
+    background: var(--text-light);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.table-custom thead {
+    background-color: var(--primary-green);
+    color: var(--text-light);
+}
+
+/* Forms */
+.form-control:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem var(--bg-green-transparent);
+}
+
+/* Status Badges */
+.badge-success {
+    background-color: var(--success);
+}
+
+.badge-warning {
+    background-color: var(--warning);
+}
+
+.badge-danger {
+    background-color: var(--error);
+}
+
+/* Charts and Graphs */
+.chart-container {
+    background: var(--text-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+
+    .sidebar .menu-text {
+        display: none;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+}
+
+/* Loading Animations */
+.loading-spinner {
+    border: 4px solid var(--bg-green-transparent);
+    border-top: 4px solid var(--primary-green);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

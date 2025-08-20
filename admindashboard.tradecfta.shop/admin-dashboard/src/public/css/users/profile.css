@@ -1,0 +1,321 @@
+/* User Profile Styles */
+.profile-card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.profile-image-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.change-photo-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    padding: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.875rem;
+    margin-top: 8px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.user-status.Active {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4CAF50;
+}
+
+.user-status.Active .status-indicator {
+    background-color: #4CAF50;
+}
+
+.user-status.Inactive {
+    background-color: rgba(158, 158, 158, 0.1);
+    color: #9E9E9E;
+}
+
+.user-status.Inactive .status-indicator {
+    background-color: #9E9E9E;
+}
+
+.user-status.Suspended {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #F44336;
+}
+
+.user-status.Suspended .status-indicator {
+    background-color: #F44336;
+}
+
+.verification-badges {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.verification-badges .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+}
+
+.nav-tabs .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+.nav-tabs .nav-link i {
+    font-size: 20px;
+}
+
+.security-settings h5 {
+    margin: 24px 0 16px;
+}
+
+.security-settings h5:first-child {
+    margin-top: 0;
+}
+
+.login-history td {
+    vertical-align: middle;
+}
+
+/* Form Styles */
+.form-label {
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #2196F3;
+    box-shadow: 0 0 0 0.2rem rgba(33, 150, 243, 0.25);
+}
+
+/* Card Styles */
+.card {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+/* Table Styles */
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    font-weight: 500;
+    border-top: none;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn i {
+    font-size: 20px;
+}
+
+.btn-sm {
+    padding: 4px 8px;
+}
+
+.btn-sm i {
+    font-size: 16px;
+}
+
+/* Modal Styles */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+}
+
+.modal-header {
+    border-bottom: 1px solid #eee;
+    padding: 16px 24px;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-title {
+    font-weight: 500;
+}
+
+/* Device Management */
+.device-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.device-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+}
+
+.device-item:last-child {
+    border-bottom: none;
+}
+
+.device-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.device-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    border-radius: 8px;
+}
+
+/* API Keys */
+.api-key-item {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.api-key-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.api-key-value {
+    font-family: monospace;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-image-container {
+        width: 120px;
+        height: 120px;
+    }
+
+    .nav-tabs .nav-link {
+        padding: 8px 12px;
+    }
+
+    .nav-tabs .nav-link i {
+        font-size: 16px;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .profile-card,
+    .card {
+        background-color: #2d2d2d;
+        color: #fff;
+    }
+
+    .form-control,
+    .form-select {
+        background-color: #363636;
+        border-color: #404040;
+        color: #fff;
+    }
+
+    .table {
+        color: #fff;
+    }
+
+    .table td,
+    .table th {
+        border-color: #404040;
+    }
+
+    .modal-content {
+        background-color: #2d2d2d;
+        color: #fff;
+    }
+
+    .modal-header {
+        border-color: #404040;
+    }
+
+    .api-key-item {
+        background-color: #363636;
+    }
+
+    .api-key-value {
+        background-color: #2d2d2d;
+        border-color: #404040;
+        color: #fff;
+    }
+}

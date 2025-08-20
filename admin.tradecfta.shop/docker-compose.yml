@@ -1,0 +1,305 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: tradecfta_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: root
+      MYSQL_USER: admin_user
+      MYSQL_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/setup-databases.sql:/docker-entrypoint-initdb.d/setup.sql
+    networks:
+      - tradecfta_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+      interval: 30s
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: tradecfta_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - tradecfta_network
+    command: redis-server --appendonly yes
+
+  # Users Microservice (Port: 3710)
+  users-service:
+    build:
+      context: ./users-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_users
+    restart: unless-stopped
+    ports:
+      - "3710:3710"
+    environment:
+      - NODE_ENV=development
+      - PORT=3710
+      - DB_HOST=mysql
+      - DB_NAME=users_db
+      - REDIS_HOST=redis
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./users-service:/app
+      - /app/node_modules
+
+  # Blog Microservice (Port: 3720)
+  blog-service:
+    build:
+      context: ./blog-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_blog
+    restart: unless-stopped
+    ports:
+      - "3720:3720"
+    environment:
+      - NODE_ENV=development
+      - PORT=3720
+      - DB_HOST=mysql
+      - DB_NAME=blog_db
+      - REDIS_HOST=redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./blog-service:/app
+      - /app/node_modules
+
+  # Manufacturers Microservice (Port: 3730)
+  manufacturers-service:
+    build:
+      context: ./manufacturers-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_manufacturers
+    restart: unless-stopped
+    ports:
+      - "3730:3730"
+    environment:
+      - NODE_ENV=development
+      - PORT=3730
+      - DB_HOST=mysql
+      - DB_NAME=manufacturers_db
+      - REDIS_HOST=redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./manufacturers-service:/app
+      - /app/node_modules
+
+  # Orders Microservice (Port: 3740)
+  orders-service:
+    build:
+      context: ./orders-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_orders
+    restart: unless-stopped
+    ports:
+      - "3740:3740"
+    environment:
+      - NODE_ENV=development
+      - PORT=3740
+      - DB_HOST=mysql
+      - DB_NAME=orders_db
+      - REDIS_HOST=redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./orders-service:/app
+      - /app/node_modules
+
+  # Ads Microservice (Port: 3750)
+  ads-service:
+    build:
+      context: ./ads-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_ads
+    restart: unless-stopped
+    ports:
+      - "3750:3750"
+    environment:
+      - NODE_ENV=development
+      - PORT=3750
+      - DB_HOST=mysql
+      - DB_NAME=ads_db
+      - REDIS_HOST=redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./ads-service:/app
+      - /app/node_modules
+
+  # Logistics Microservice (Port: 3760)
+  logistics-service:
+    build:
+      context: ./logistics-service
+      dockerfile: Dockerfile
+    container_name: tradecfta_logistics
+    restart: unless-stopped
+    ports:
+      - "3760:3760"
+    environment:
+      - NODE_ENV=development
+      - PORT=3760
+      - DB_HOST=mysql
+      - DB_NAME=logistics_db
+      - REDIS_HOST=redis
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./logistics-service:/app
+      - /app/node_modules
+
+  # Admin Dashboard Frontend (Port: 3600)
+  admin-dashboard:
+    build:
+      context: ./admin-dashboard
+      dockerfile: Dockerfile
+    container_name: tradecfta_admin_dashboard
+    restart: unless-stopped
+    ports:
+      - "3600:3600"
+    environment:
+      - NODE_ENV=development
+      - PORT=3600
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./admin-dashboard:/app
+      - /app/node_modules
+
+  # Manufacturers Dashboard Frontend (Port: 3500)
+  manufacturers-dashboard:
+    build:
+      context: ./manufacturers-dashboard
+      dockerfile: Dockerfile
+    container_name: tradecfta_manufacturers_dashboard
+    restart: unless-stopped
+    ports:
+      - "3500:3500"
+    environment:
+      - NODE_ENV=development
+      - PORT=3500
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./manufacturers-dashboard:/app
+      - /app/node_modules
+
+  # Ads Dashboard Frontend (Port: 3400)
+  ads-dashboard:
+    build:
+      context: ./ads-dashboard
+      dockerfile: Dockerfile
+    container_name: tradecfta_ads_dashboard
+    restart: unless-stopped
+    ports:
+      - "3400:3400"
+    environment:
+      - NODE_ENV=development
+      - PORT=3400
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./ads-dashboard:/app
+      - /app/node_modules
+
+  # Logistician Dashboard Frontend (Port: 3300)
+  logistics-dashboard:
+    build:
+      context: ./logistics-dashboard
+      dockerfile: Dockerfile
+    container_name: tradecfta_logistics_dashboard
+    restart: unless-stopped
+    ports:
+      - "3300:3300"
+    environment:
+      - NODE_ENV=development
+      - PORT=3300
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./logistics-dashboard:/app
+      - /app/node_modules
+
+  # Blogger Dashboard Frontend (Port: 3200)
+  blog-dashboard:
+    build:
+      context: ./blog-dashboard
+      dockerfile: Dockerfile
+    container_name: tradecfta_blog_dashboard
+    restart: unless-stopped
+    ports:
+      - "3200:3200"
+    environment:
+      - NODE_ENV=development
+      - PORT=3200
+    networks:
+      - tradecfta_network
+    volumes:
+      - ./blog-dashboard:/app
+      - /app/node_modules
+
+  # Nginx for API Gateway and Load Balancing
+  nginx:
+    image: nginx:alpine
+    container_name: tradecfta_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - users-service
+      - blog-service
+      - manufacturers-service
+      - orders-service
+      - ads-service
+      - logistics-service
+    networks:
+      - tradecfta_network
+
+volumes:
+  mysql_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  tradecfta_network:
+    driver: bridge

@@ -1,0 +1,84 @@
+/* Error Pages Styling */
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--body-bg);
+    padding: 20px;
+}
+
+.error-container {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    padding: 40px 20px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.error-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.error-code {
+    font-size: 120px;
+    font-weight: bold;
+    color: var(--primary-color);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.error-content h1 {
+    font-size: 32px;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.error-content p {
+    color: var(--text-secondary);
+    margin: 0;
+    font-size: 18px;
+}
+
+.error-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.error-actions .btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+.error-actions .btn i {
+    font-size: 20px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .error-page {
+        background: var(--dark-body-bg);
+    }
+
+    .error-container {
+        background: var(--dark-card-bg);
+    }
+
+    .error-content h1 {
+        color: var(--dark-text-primary);
+    }
+
+    .error-content p {
+        color: var(--dark-text-secondary);
+    }
+}

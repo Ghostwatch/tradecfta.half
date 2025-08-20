@@ -1,0 +1,268 @@
+/* Role Management Styles */
+.role-list {
+    max-height: calc(100vh - 250px);
+    overflow-y: auto;
+}
+
+.role-list .list-group-item {
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.role-list .list-group-item:hover {
+    border-left-color: #2196F3;
+    background-color: #f8f9fa;
+}
+
+.role-list .list-group-item.active {
+    border-left-color: #2196F3;
+    background-color: rgba(33, 150, 243, 0.1);
+    color: inherit;
+}
+
+.role-actions {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.list-group-item:hover .role-actions {
+    opacity: 1;
+}
+
+.permission-group {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.permission-group-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.permission-item {
+    background: white;
+    border-radius: 6px;
+    padding: 12px;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.permission-item:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.permission-name {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.permission-description {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+/* Form Controls */
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-switch .form-check-input {
+    width: 2.5em;
+}
+
+.form-check-input:checked {
+    background-color: #2196F3;
+    border-color: #2196F3;
+}
+
+/* User List in Modal */
+#userSearchResults {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+#userSearchResults .list-group-item {
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#userSearchResults .list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+#selectedUsers .selected-user-tag {
+    display: inline-flex;
+    align-items: center;
+    background: #e9ecef;
+    border-radius: 16px;
+    padding: 4px 12px;
+    margin: 4px;
+    font-size: 0.875rem;
+}
+
+#selectedUsers .selected-user-tag .remove-user {
+    margin-left: 8px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+#selectedUsers .selected-user-tag .remove-user:hover {
+    opacity: 1;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 16px;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* Table Styles */
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    font-weight: 500;
+    border-top: none;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-sm {
+    padding: 4px 8px;
+}
+
+.btn i {
+    font-size: 20px;
+}
+
+.btn-sm i {
+    font-size: 16px;
+}
+
+/* Modal Styles */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+}
+
+.modal-header {
+    border-bottom: 1px solid #eee;
+    padding: 16px 24px;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-title {
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .role-list {
+        max-height: none;
+    }
+
+    .permission-item {
+        margin-bottom: 8px;
+    }
+
+    .role-actions {
+        opacity: 1;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .role-list .list-group-item {
+        background-color: #2d2d2d;
+        border-color: #404040;
+        color: #fff;
+    }
+
+    .role-list .list-group-item:hover {
+        background-color: #363636;
+    }
+
+    .role-list .list-group-item.active {
+        background-color: rgba(33, 150, 243, 0.2);
+    }
+
+    .permission-group {
+        background-color: #2d2d2d;
+    }
+
+    .permission-item {
+        background-color: #363636;
+    }
+
+    .permission-description {
+        color: #adb5bd;
+    }
+
+    .card {
+        background-color: #2d2d2d;
+        color: #fff;
+    }
+
+    .card-header {
+        background-color: #2d2d2d;
+        border-color: #404040;
+    }
+
+    .table {
+        color: #fff;
+    }
+
+    .table td,
+    .table th {
+        border-color: #404040;
+    }
+
+    .modal-content {
+        background-color: #2d2d2d;
+        color: #fff;
+    }
+
+    .modal-header {
+        border-color: #404040;
+    }
+
+    #selectedUsers .selected-user-tag {
+        background-color: #363636;
+        color: #fff;
+    }
+}

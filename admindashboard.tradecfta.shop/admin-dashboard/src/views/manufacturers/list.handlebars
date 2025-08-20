@@ -1,0 +1,398 @@
+{{!-- Manufacturers Management Interface --}}
+<div class="manufacturers-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="header-content">
+            <h1>
+                <i class="material-icons">factory</i>
+                Manufacturers Management
+            </h1>
+            <div class="btn-group">
+                <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#createProductModal">
+                    <i class="material-icons">add</i> Add Product
+                </button>
+                <button class="btn btn-outline-primary" onclick="manageCategories()">
+                    <i class="material-icons">category</i> Categories
+                </button>
+                <button class="btn btn-outline-primary" onclick="showInventory()">
+                    <i class="material-icons">inventory</i> Inventory
+                </button>
+                <button class="btn btn-outline-primary" onclick="showReports()">
+                    <i class="material-icons">analytics</i> Reports
+                </button>
+            </div>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="material-icons">inventory_2</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{totalProducts}}</h3>
+                    <p>Total Products</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon warning">
+                    <i class="material-icons">category</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{categoryCount}}</h3>
+                    <p>Categories</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon success">
+                    <i class="material-icons">trending_up</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{activeProducts}}</h3>
+                    <p>Active Products</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon danger">
+                    <i class="material-icons">warning</i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{lowStockCount}}</h3>
+                    <p>Low Stock Items</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar">
+        <form id="productFilters" class="w-100">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="search-box">
+                        <i class="material-icons">search</i>
+                        <input type="text" name="search" class="form-control" placeholder="Search products...">
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <div class="filters">
+                        <div class="filter-group">
+                            <select name="category" class="form-select">
+                                <option value="">All Categories</option>
+                                {{#each categories}}
+                                <option value="{{this.id}}">{{this.name}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="status" class="form-select">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Discontinued">Discontinued</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="stock" class="form-select">
+                                <option value="">All Stock Levels</option>
+                                <option value="in_stock">In Stock</option>
+                                <option value="low_stock">Low Stock</option>
+                                <option value="out_of_stock">Out of Stock</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select name="sort" class="form-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="name_asc">Name (A-Z)</option>
+                                <option value="name_desc">Name (Z-A)</option>
+                                <option value="price_low">Price (Low-High)</option>
+                                <option value="price_high">Price (High-Low)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid">
+        {{#each products}}
+        <div class="product-card">
+            <div class="product-image">
+                {{#if this.primary_image_url}}
+                <img src="{{this.primary_image_url}}" alt="{{this.product_name}}">
+                {{else}}
+                <div class="image-placeholder">
+                    <i class="material-icons">image</i>
+                </div>
+                {{/if}}
+                <div class="product-actions">
+                    <button class="btn btn-light" onclick="editProduct('{{this.id}}')" title="Edit">
+                        <i class="material-icons">edit</i>
+                    </button>
+                    <button class="btn btn-light" onclick="viewProduct('{{this.id}}')" title="View">
+                        <i class="material-icons">visibility</i>
+                    </button>
+                    <button class="btn btn-light" onclick="toggleProductStatus('{{this.id}}')" title="Toggle Status">
+                        {{#if this.is_active}}
+                        <i class="material-icons">toggle_on</i>
+                        {{else}}
+                        <i class="material-icons">toggle_off</i>
+                        {{/if}}
+                    </button>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>{{this.product_name}}</h3>
+                <p class="product-category">{{this.category}}</p>
+                <div class="product-details">
+                    <span class="sku">SKU: {{this.product_id_sku}}</span>
+                    <span class="price">{{currency}}{{this.retail_price}}</span>
+                </div>
+                <div class="stock-info">
+                    <div class="progress">
+                        <div class="progress-bar {{this.stock_status_class}}" role="progressbar" 
+                             style="width: {{this.stock_percentage}}%" 
+                             aria-valuenow="{{this.inventory_quantity}}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="{{this.maximum_order_quantity}}">
+                        </div>
+                    </div>
+                    <span class="stock-text {{this.stock_status_class}}">
+                        {{this.inventory_quantity}} in stock
+                    </span>
+                </div>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <div class="items-per-page">
+            <span>Show:</span>
+            <select class="form-select" onchange="updateItemsPerPage(this.value)">
+                <option value="12">12</option>
+                <option value="24">24</option>
+                <option value="48">48</option>
+                <option value="96">96</option>
+            </select>
+            <span>items</span>
+        </div>
+        <nav>
+            <ul class="pagination">
+                {{#if pagination.prev}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.prev}}">Previous</a>
+                </li>
+                {{/if}}
+                {{#each pagination.pages}}
+                <li class="page-item {{#if this.active}}active{{/if}}">
+                    <a class="page-link" href="?page={{this.number}}">{{this.number}}</a>
+                </li>
+                {{/each}}
+                {{#if pagination.next}}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{pagination.next}}">Next</a>
+                </li>
+                {{/if}}
+            </ul>
+        </nav>
+        <div class="pagination-info">
+            Showing {{pagination.start}} to {{pagination.end}} of {{pagination.total}} products
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Product Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productModalTitle">Add New Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" name="productId" id="productId">
+                    
+                    <!-- Basic Information -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Basic Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Product Name</label>
+                                <input type="text" name="productName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">SKU</label>
+                                <input type="text" name="sku" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Category</label>
+                                <select name="category" class="form-select" required>
+                                    <option value="">Select Category</option>
+                                    {{#each categories}}
+                                    <option value="{{this.id}}">{{this.name}}</option>
+                                    {{/each}}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Brand</label>
+                                <input type="text" name="brand" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="form-label">Description</label>
+                                <textarea name="description" class="form-control" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing & Stock -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Pricing & Stock</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Cost Price</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">{{currency}}</span>
+                                    <input type="number" name="costPrice" class="form-control" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Wholesale Price</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">{{currency}}</span>
+                                    <input type="number" name="wholesalePrice" class="form-control" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Retail Price</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">{{currency}}</span>
+                                    <input type="number" name="retailPrice" class="form-control" step="0.01" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label class="form-label">Current Stock</label>
+                                <input type="number" name="stock" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Low Stock Alert</label>
+                                <input type="number" name="lowStockAlert" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Maximum Order</label>
+                                <input type="number" name="maxOrder" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specifications -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Specifications</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Weight (kg)</label>
+                                <input type="number" name="weight" class="form-control" step="0.001">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Dimensions (L × W × H cm)</label>
+                                <div class="input-group">
+                                    <input type="number" name="length" class="form-control" step="0.1" placeholder="L">
+                                    <input type="number" name="width" class="form-control" step="0.1" placeholder="W">
+                                    <input type="number" name="height" class="form-control" step="0.1" placeholder="H">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="form-label">Additional Specifications</label>
+                                <div id="specificationsList">
+                                    <!-- Specifications will be added here dynamically -->
+                                </div>
+                                <button type="button" class="btn btn-outline-primary btn-sm mt-2" onclick="addSpecification()">
+                                    <i class="material-icons">add</i> Add Specification
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Images -->
+                    <div class="mb-4">
+                        <h6 class="mb-3">Product Images</h6>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="dropzone" id="productImages">
+                                    <!-- Dropzone will be initialized here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveProduct()">Save Product</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Category Management Modal -->
+<div class="modal fade" id="categoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Manage Categories</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="category-list">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Inventory Management Modal -->
+<div class="modal fade" id="inventoryModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Inventory Management</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="inventory-manager">
+                    <!-- Inventory management interface will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reports Modal -->
+<div class="modal fade" id="reportsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Product Reports</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="reports-list">
+                    <!-- Reports will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

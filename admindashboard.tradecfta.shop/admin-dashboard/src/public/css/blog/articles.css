@@ -1,0 +1,263 @@
+/* Blog Management Styles */
+.blog-container {
+    padding: 2rem;
+}
+
+/* Page Header */
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.header-content h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.header-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.placeholder-image {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.5rem;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+/* Analytics Cards */
+.card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    background: white;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Filters Bar */
+.filters-bar {
+    background: white;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+}
+
+.search-box i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.filter-group {
+    min-width: 150px;
+}
+
+/* Articles Table */
+.table {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.table th {
+    background: #f8f9fa;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Category List */
+.category-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.list-group-item {
+    border: none;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    background: #f8f9fa;
+}
+
+/* Editorial Workflow Board */
+.workflow-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+}
+
+.workflow-column {
+    background: #f8f9fa;
+    border-radius: 1rem;
+    padding: 1rem;
+    min-width: 250px;
+}
+
+.workflow-column h6 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.workflow-items {
+    min-height: 200px;
+}
+
+.workflow-item {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    cursor: grab;
+}
+
+.workflow-item:active {
+    cursor: grabbing;
+}
+
+.workflow-item h6 {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.workflow-item p {
+    margin: 0.5rem 0;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.workflow-item small {
+    color: #999;
+}
+
+/* Drag and Drop Styles */
+.workflow-item.dragging {
+    opacity: 0.5;
+}
+
+.workflow-items.drag-over {
+    background: rgba(33, 150, 243, 0.1);
+}
+
+/* Form Controls */
+.form-control-color {
+    width: 100% !important;
+    height: 38px;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+    .stat-card,
+    .card,
+    .filters-bar,
+    .table,
+    .modal-content {
+        background: #1e1e1e;
+    }
+
+    .table th {
+        background: #2d2d2d;
+    }
+
+    .workflow-column {
+        background: #2d2d2d;
+    }
+
+    .workflow-item {
+        background: #1e1e1e;
+    }
+
+    .list-group-item {
+        background: #2d2d2d;
+    }
+
+    .placeholder-image {
+        background: #2d2d2d;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .workflow-board {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+
+    .filter-group {
+        min-width: calc(50% - 0.5rem);
+    }
+}
